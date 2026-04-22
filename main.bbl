@@ -1,0 +1,99 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nty/global//global/global/global}
+    \entry{sahakian2025emergencegravitymatrixtheories}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=992047298fa7d81c71c478d5be0e597f}{%
+           family={Sahakian},
+           familyi={S\bibinitperiod},
+           given={Vatche},
+           giveni={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{992047298fa7d81c71c478d5be0e597f}
+      \strng{fullhash}{992047298fa7d81c71c478d5be0e597f}
+      \strng{fullhashraw}{992047298fa7d81c71c478d5be0e597f}
+      \strng{bibnamehash}{992047298fa7d81c71c478d5be0e597f}
+      \strng{authorbibnamehash}{992047298fa7d81c71c478d5be0e597f}
+      \strng{authornamehash}{992047298fa7d81c71c478d5be0e597f}
+      \strng{authorfullhash}{992047298fa7d81c71c478d5be0e597f}
+      \strng{authorfullhashraw}{992047298fa7d81c71c478d5be0e597f}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{hep-th}
+      \field{eprinttype}{arXiv}
+      \field{title}{Why Emergence of Gravity in Matrix Theories is Entropic}
+      \field{year}{2025}
+      \verb{eprint}
+      \verb 2507.21996
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2507.21996
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2507.21996
+      \endverb
+    \endentry
+    \entry{trzetrzelewski2003quantumsystemscutfock}{misc}{}{}
+      \name{author}{2}{}{%
+        {{hash=83f6360a93f59bec69530dfc91c56775}{%
+           family={Trzetrzelewski},
+           familyi={T\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=dab8308e0e93d8bbfccfafc71dfbd83d}{%
+           family={Wosiek},
+           familyi={W\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{aa43baf8565da9fa20461ca295eaca82}
+      \strng{fullhash}{aa43baf8565da9fa20461ca295eaca82}
+      \strng{fullhashraw}{aa43baf8565da9fa20461ca295eaca82}
+      \strng{bibnamehash}{aa43baf8565da9fa20461ca295eaca82}
+      \strng{authorbibnamehash}{aa43baf8565da9fa20461ca295eaca82}
+      \strng{authornamehash}{aa43baf8565da9fa20461ca295eaca82}
+      \strng{authorfullhash}{aa43baf8565da9fa20461ca295eaca82}
+      \strng{authorfullhashraw}{aa43baf8565da9fa20461ca295eaca82}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{hep-th}
+      \field{eprinttype}{arXiv}
+      \field{title}{Quantum systems in a cut Fock space}
+      \field{year}{2003}
+      \verb{eprint}
+      \verb hep-th/0308007
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/hep-th/0308007
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/hep-th/0308007
+      \endverb
+    \endentry
+  \enddatalist
+  \missing{?}
+\endrefsection
+\endinput
+

@@ -1,0 +1,714 @@
+\documentclass[12pt]{article}
+
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}\usepackage{biblatex}
+\usepackage{amssymb}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\addbibresource{bibliography.bib}
+
+% Define a reusable "example" box style:
+\newtcolorbox{examplebox}[1]{
+  breakable,
+  enhanced,
+  colback=white,
+  colframe=black,
+  boxrule=0.8pt,
+  arc=4pt,
+  title={\textbf{#1}},
+  fonttitle=\bfseries,
+  coltitle=black,                  % <-- add this
+  attach boxed title to top left={yshift=-2mm, xshift=6pt},
+  boxed title style={colback=white, colframe=black, boxrule=0.8pt, arc=2pt},
+}
+
+
+\title{Entropic Gravity in BFSS Matrix Theory}
+\author{Korin Aldam-Tajima}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction}
+%A lot of my research process has been involved in trying to grasp the concepts involved in it. Because of this, I will spend possibly a lot of time on the background theory and use this thesis as an opportunity to understand it better and consolidate my understanding of what my research experience has consisted of over the past year. 
+
+In this thesis, I wish to numerically compute the entropy of the BFSS matrix model proposed by Sahakian's 2025 paper. From this, we can determine the gravitational coupling constant and verify whether the paper's prediction of an exponential S(T) curve is correct for the emergence of gravity. 
+%TODO More accessible intro
+
+The matrix theory regime we will be using originates from the work done to show
+    emergence of entropic gravity preceding this one \cite{sahakian2025emergencegravitymatrixtheories}. In order to argue for an
+    entropic interpretation of emergent gravity in Matrix Theories, the BFSS bosonic toy model, 
+\begin{equation} L=\frac{1}{2}
+    \dot{\boldsymbol{X}}_a^{i^2}+\frac{g^2}{4} \boldsymbol{X}_a^i
+    \boldsymbol{X}_b^j \boldsymbol{X}_a^i \boldsymbol{X}_b^j-\frac{g^2}{4}
+    \boldsymbol{X}_a^i \boldsymbol{X}_b^j \boldsymbol{X}_b^i
+    \boldsymbol{X}_a^j+i \boldsymbol{b}_a \dot{\boldsymbol{c}}_a .
+    \label{eq:Lagrangian}
+\end{equation}, 
+    was considered. 
+    
+    %TODO describe the matrix X
+    
+    
+    The matrix $\boldsymbol{X}$ was decomposed
+    into block-diagonal slow modes and off-diagonal fast modes, as follows:
+\begin{equation}
+	\boldsymbol{X} \sim\left(\begin{array}{cc}
+	\boxed{\boldsymbol{D}_1} & \boldsymbol{R} \\
+	\boldsymbol{R}^{\dagger} & \boxed{\boldsymbol{D}_2} \\
+	\end{array}\right) .
+\end{equation}
+
+Such a decomposition was done in order to analyze the adiabatic approximation regime. The adiabatic approximation is one in which the diagonal modes' timescale $\tau_D$ is much greater than that of the off-diagonal modes of the reservoir $\tau_R$. That is,
+
+\begin{equation}
+\tau_D \gg \tau_R .
+\end{equation}
+
+The adiabatic approximation is motivated by the idea that the reservoir degrees of freedom are extremely chaotic, causing an entropic "on-average" effect along the diagonal \cite{}. It may be helpful to our intuition to understand that the diagonal degrees of freedom describe the true, identified particle positions. Additionally, the off-diagonal reservoir contains the many cross-particle string couplings. We propose that an emergent effect of this construction is gravity along the diagonal modes of $\boldsymbol{X}$. 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Background}
+\subsection{Adiabatic Approximation}
+Let us take a step back from the world of matrix theory and take a look at the adiabatic approximation in the context of familiar quantum mechanics. 
+
+We split the Hamiltonian into system, reservoir, and interaction pieces:
+$$H = H_S + H_R + H_{SR}.$$
+For the total density operator $\chi(t)$, the reduced system density operator is
+$$\rho(t) = \mathrm{tr}_R[\chi(t)].$$
+Expectation values of system operators can then be computed using $\rho(t)$ alone.
+
+The Schr\"odinger equation governing the full evolution is
+$$\dot{\chi} = \frac{1}{i\hbar}[H,\chi].$$
+
+The $S+R$ dynamics are rapid, while the $SR$ coupling evolves more slowly, so we separate these timescales in the interaction picture. The exact interaction-picture evolution is
+$$\dot{\tilde{\chi}} = \frac{1}{i\hbar}\left[\tilde{H}_{SR}(t),\tilde{\chi}\right].$$
+
+At this stage we can identify the approximations used in the adiabatic/open-system treatment, with $H_{SR}$ carrying explicit time dependence. Tracing over the reservoir (as in Eq. (1.9)) gives $\dot{\tilde{\chi}} \to \dot{\tilde{\rho}}$, which is the form used in our BFSS matrix-theory analysis.
+
+\begin{examplebox}{Example: Cavity Mode Driven by Thermal Light}
+	%TODO cavity mode example
+  
+\end{examplebox}
+
+\begin{equation}
+\mathcal{A}=\left\langle\langle\mid X\rangle_D\left\langle X^{\prime} \mid \otimes \mathbf{1}_R\right\rangle\right\rangle
+\end{equation}
+
+\begin{equation}
+\hat{\tau}^3=\left(\begin{array}{cc}
+1 & 0 \\
+0 & -1
+\end{array}\right) \quad, \quad \widehat{X}^i \rightarrow\left(\begin{array}{cc}
+X_0^i & 0 \\
+0 & -X_0^i
+\end{array}\right)
+\end{equation}
+
+\begin{equation}
+\alpha^i=\frac{1}{\sqrt{2}}\left(\xi^{-1} X_0^i+i \xi P_0^i\right)
+\end{equation}
+
+\begin{equation}
+\xi \equiv \sqrt{\Delta X / \Delta P}
+\end{equation}
+
+\begin{equation}
+\rho=|\alpha\rangle_D\langle\alpha| \otimes R_\alpha
+\end{equation}
+
+\begin{equation}
+\boldsymbol{R}_\alpha=\frac{\boldsymbol{Z}_\alpha^T}{\operatorname{Tr}_R \boldsymbol{Z}_\alpha^T}
+\end{equation}
+
+\begin{equation}
+\mathbb{Z}_\alpha^T=\exp \left\{-\frac{1}{T} \mathbb{H}_R^\alpha\right\}
+\end{equation}
+
+\begin{equation}
+\boldsymbol{H}_R^\alpha \equiv{ }_D\langle\alpha| \boldsymbol{H}_R|\alpha\rangle_D
+\end{equation}\begin{equation}
+H=\frac{1}{2} X_a^{i^2}+\frac{g^2}{4} X_a^i X_b^j X_a^i X_b^j-\frac{g^2}{4} X_a^i X_b^j X_b^i X_a^j
+\end{equation}
+
+\begin{equation}
+g^2=\frac{R_{+}^3}{4 \pi^2 \ell_P^6}
+\end{equation}
+
+\begin{equation}
+F_{e n t}=T \nabla S
+\end{equation}
+
+\begin{equation}
+\tau_D \simeq X_0^2 \quad, \quad \tau_R \simeq \frac{1}{g X_0}
+\end{equation}
+
+\begin{equation}
+g X_0^3 \gg 1
+\end{equation}
+
+\begin{equation}
+2\left|X_0\right|=\frac{r}{\sqrt{R_{+}}}
+\end{equation}
+
+\begin{equation}
+r \gg \ell_P
+\end{equation}
+
+\begin{equation}
+g_X \equiv g^{1 / 3} X_0=\frac{r}{2(2 \pi)^{1 / 3} \ell_P} \sim \frac{r}{\ell_P}
+\end{equation}
+
+\begin{equation}
+t \equiv T g^{-2 / 3} \quad \epsilon=E g^{-2 / 3}
+\end{equation}
+
+\begin{equation}
+f_{e n t}=F_{e n t} g^{-4 / 3}
+\end{equation}
+
+
+\subsection{Random Matrix Theory}
+%TODO RMT
+
+\subsection{Large Branes in String Theory}
+%TODO transition from textbook to matrix theory
+
+\subsection{Bosonic BFSS Matrix Theory}
+%TODO explain the indices structure, making analogies to big quantum
+
+%TODO What does it mean to canonically quantize a BFSS matrix theory? (eq 34)
+The canonical quantization we used was
+\begin{equation}
+\left[X_a^i, P_b^j\right]=i \delta_{a b} \delta^{i j}
+\end{equation}
+
+%TODO Gauss constraint
+\begin{equation}
+\boldsymbol{G}_a=g \epsilon_{a b c} \boldsymbol{X}_b^i \cdot \boldsymbol{P}_c^i \Rightarrow \boldsymbol{G}_a|\Psi\rangle=0
+\end{equation}
+
+%TODO raising and lowering operators 
+\begin{equation}
+\boldsymbol{A}_a^i\left|\Psi_0\right\rangle=0
+\end{equation}
+. Here, 
+\begin{equation}
+A_a^i=\frac{1}{\sqrt{2}}\left(\xi^{-1} X_a^i+i \xi P_a^i\right)
+\end{equation}
+. 
+
+\begin{equation}
+|\Psi\rangle=M\left[\boldsymbol{A}^{\dagger}\right]|0\rangle
+\end{equation}
+where
+\begin{equation}
+\boldsymbol{M}\left[\boldsymbol{A}^{\dagger}\right]=\sum_n \mu_{a_1 \ldots a_n} \boldsymbol{A}_{a_1}^{\dagger} \ldots \boldsymbol{A}_{a_n}^{\dagger}
+\end{equation}
+
+\subsubsection{Effect of excluding fermions}
+%TODO Adds a constant shift to H
+
+\subsection{Adiabatic Coherent State Approximation}
+The resulting Hamiltonian with a slow and fast mode decomposition is given by
+\begin{equation}
+    H = H_{\text{slow}} + H_{\text{fast}},
+\end{equation}
+
+where $H_{\text{slow}} \equiv \boldsymbol{H}_D$ describes the slow diagonal modes and $ H_{\text{fast}} \equiv \boldsymbol{H}_R$ describes the fast off-diagonal reservoir modes. Thus, from \eqref{eq:Lagrangian}, we have
+
+\begin{equation}
+	\begin{aligned}
+	\boldsymbol{H} & =\frac{\boldsymbol{P}^{i^2}}{2} \\
+	& +\frac{\boldsymbol{P}_A^{i^2}}{2}+\frac{1}{2} g^2 \boldsymbol{X}^{i^2} \boldsymbol{X}_A^{j^2}-\frac{1}{2} g^2 \boldsymbol{X}_i \boldsymbol{X}_j \boldsymbol{X}_A^i \boldsymbol{X}_A^j \\
+	& +\frac{1}{4} g^2 \boldsymbol{X}_A^{i^2} \boldsymbol{X}_B^{j^2}-\frac{1}{4} g^2 \boldsymbol{X}_A^i \boldsymbol{X}_A^j \boldsymbol{X}_B^i \boldsymbol{X}_B^j \\
+	& \equiv \boldsymbol{H}_D+\boldsymbol{H}_R,
+	\end{aligned}
+\end{equation}
+. Now taking the expectation value of this Hamiltonian in the coherent state $\alpha$,
+\begin{equation}
+	\begin{aligned}
+	\boldsymbol{H}_\alpha & =\frac{\boldsymbol{P}^{i^2}}{2}+\frac{\boldsymbol{P}_A^{i^2}}{2} \\
+	& +\frac{1}{2} g^2\langle\alpha| \boldsymbol{X}^{i^2}|\alpha\rangle \boldsymbol{X}_A^{j^2}-\frac{1}{2} g^2\langle\alpha| \boldsymbol{X}_i \boldsymbol{X}_j|\alpha\rangle \boldsymbol{X}_A^i \boldsymbol{X}_A^j \\
+	& +\frac{1}{4} g^2 \boldsymbol{X}_A^{i^2} \boldsymbol{X}_B^{j^2}-\frac{1}{4} g^2 \boldsymbol{X}_A^i \boldsymbol{X}_A^j \boldsymbol{X}_B^i \boldsymbol{X}_B^j
+	\end{aligned}
+\end{equation}
+. This is the Hamiltonian we will use to analyze how the fast off-diagonal dynamics impact the diagonal particle positions, allowing us to see an onset of entropic gravity.
+
+%TODO explain coherent state construction with delta X and delta P
+
+%TODO why is coherent state the best representation of measurement (eq 40)
+\begin{equation}
+\begin{aligned}
+D_\alpha|0\rangle & =\exp \left\{\alpha_a^i A_a^i{ }^{\dagger}-\bar{\alpha}_a^i A_a^i\right\}|0\rangle \\
+& \equiv|\alpha\rangle
+\end{aligned}
+\end{equation}
+
+\begin{equation}
+|\alpha\rangle \approx|\beta\rangle \quad \text { if } \alpha_a^i \alpha_a^i=\beta_a^{-i} \beta_a^i \text { (no sum over } i, \forall i \text { ) }
+\end{equation}
+
+\begin{equation}
+X^i \equiv X_3^i \quad, \quad P^i \equiv P_3^i .
+\end{equation}
+
+\begin{equation}
+A=\frac{1}{\sqrt{2}}\left(\xi^{-1} X+i \xi P\right)
+\end{equation}
+
+\begin{equation}
+\xi \equiv \sqrt{\Delta X / \Delta P}
+\end{equation}
+
+\begin{equation}
+D(\alpha)|0\rangle=\exp \left\{\alpha^i A^{i \dagger}-\bar{\alpha}^i A^i\right\}|0\rangle=|\alpha\rangle
+\end{equation}
+
+\begin{equation}
+\alpha^i=\frac{1}{\sqrt{2}}\left(\xi^{-1} X_0^i+i \xi P_0^i\right)
+\end{equation}
+
+
+
+\section{Method}
+
+\subsection{Numerical Structure of the Hamiltonian}
+% 3 Numerics
+
+\begin{equation}
+\omega_{i, A}= \begin{cases}g \kappa & i=1 \\ \sqrt{g^2 X_0^2+g^2 \varkappa^2} & i>1\end{cases}
+\end{equation}
+
+\begin{equation}
+X^i=0 \quad \text { for } i>1, \quad X^1= \pm X_0
+\end{equation}
+
+\begin{equation}
+\kappa=\sqrt{\frac{(d-1) \Delta X}{2 \Delta P}}
+\end{equation}
+
+\begin{equation}
+\Delta X \Delta P \simeq 1 \Rightarrow \kappa \simeq \Delta X \sqrt{\frac{d-1}{2}}
+\end{equation}
+
+\begin{equation}
+\begin{aligned}
+\boldsymbol{H}_R^\alpha= & \frac{g^2}{16 \omega_{i, B} \omega_{j, C}} \times \\
+& {\left[\mathcal{A}_{B, i} \cdot \mathcal{A}_{C, j} \cdot \mathcal{A}_{B, i} \cdot \mathcal{A}_{C, j}-\mathcal{A}_{B, i} \cdot \mathcal{A}_{C, j} \cdot \mathcal{A}_{C, i} \cdot \mathcal{A}_{B, j}\right] } \\
+& +\omega_{i, A} n_{i, A} \delta_{m, n}+\frac{1}{2} \Omega_i \delta_{m, n}
+\end{aligned}
+\end{equation}
+
+\begin{equation}
+\boldsymbol{\mathcal { A }}_{B, i} \equiv \boldsymbol{A}_{B, i}^{\dagger}+\boldsymbol{A}_{B, i} \quad, \quad \boldsymbol{n}_{i, B} \equiv \boldsymbol{A}_{B, i}^{\dagger} \boldsymbol{A}_{B, i}
+\end{equation}
+
+\begin{equation}
+\Omega_i=\left\{\begin{array}{l}
+g \kappa+\frac{(d-1)(d-2)}{2 \varkappa^2} i=1 \\
+g X_0+\frac{(d-1)(d-2)}{2 \varkappa^2} i>1
+\end{array}\right.
+\end{equation}
+
+The Gauss constraint is now
+\begin{equation}
+\left(\boldsymbol{A}_{2, i}^{\dagger} \boldsymbol{A}_{1, i}-\boldsymbol{A}_{1, i}^{\dagger} \boldsymbol{A}_{2, i}\right)|\Psi\rangle=0
+\end{equation}
+
+. 
+
+\begin{equation}
+g_\kappa \equiv g^{1 / 3} \kappa \quad, \quad g_X \equiv g^{1 / 3} X_0
+\end{equation}
+
+\begin{equation}
+f=-t \ln \operatorname{Tr} Z_\alpha^T
+\end{equation}
+
+\begin{equation}
+S=-\frac{\partial f}{\partial t}
+\end{equation}
+
+\begin{equation}
+f_{\text {ent }}=t \frac{\partial S}{\partial g_X}
+\end{equation}
+
+\begin{equation}
+\operatorname{Tr} Z_\alpha^T=\sum_n e^{-\epsilon_n / t}
+\end{equation}
+
+\begin{equation}
+0.1<g_X \lesssim 40 \quad, 3 \lesssim t \lesssim 8
+\end{equation}
+
+\subsection{Cut Fock Space}
+In order to deal with the problem of simulation in the infinite dimensionality of the Hilbert space, we can limit the matrix sizes. Namely, we use the Cut Fock Space method outlined in \cite{trzetrzelewski2003quantumsystemscutfock} which is shown to recover characteristics of the continuum limit without use of the entire Hilbert space. 
+
+
+
+\subsection{Conserving Memory with Lazy Loading}
+Since our matrices can reach sizes of million by million due to the tensor product structure, the bottleneck becomes memory rather than CPU or GPU power. To remedy this, we employ a lazy-loading technique: we keep all of the operators in direct product form and encode the Hamiltonian as a linear operator whose elements are only loaded when they are required. As a result, however, it becomes impossible to use a direct diagonalization and we must use an iterative algorithm to determine eigenvalues. There were two standard algorithms we considered: krylov and lanczos. We used the Krylov algorithm with 120 CPU parallelisation to achieve our results. In 3-4 days per scan of the parameter space, this allowed us to obtain cutoff 9 for $d=2+1$ dimensions and cutoff 6 for $d=3+1$ dimensions. 
+
+\subsection{\label{sbs:limitations}Limitations}
+For the methods we considered, there are three sources of error:
+\begin{itemize}
+	\item \textbf{Truncation Error:}
+	\item 
+	\item \textbf{Convergence Error:} 
+	\item Numerical derivatives
+	\item \textbf{Partition function: } Because the partition goes as $e^{-\beta E}$, higher energy eigenvalues get suppressed. This is good. However, we wish to investigate high $T$ which requires higher $E$.
+\end{itemize}
+
+We attempted to sacrifice convergence for truncation error by running simulations at d=4+1 at a very low cutoff 4 with exact diagonalization. The result was nonsense and it was determined that GPU parallelisation was needed to obtain higher cutoffs and include fermions in the model \cite{}. 
+
+	
+
+\subsection{Tensor Networks (TN)}
+\subsection{Variational Monte Carlo with a Neural Network Wavefunction Ansatz} 
+\subsection{Eigenvalue Continuation}
+
+\section{Numerics}
+
+\subsection{Hamiltonian Setup for Numerical Analysis}
+
+We will use the following Hamiltonian. This Hamiltonian is detailed in \cite{sahakian2025emergencegravitymatrixtheories}, taken in a coherent state basis with the reasoning that it should exhibit the onset of gravity in an emergent fashion. 
+
+\begin{equation}
+    \begin{aligned}
+    \boldsymbol{H}_\alpha & =\frac{\boldsymbol{P}_3^{i^2}}{2}+\frac{\boldsymbol{P}_A^{i^2}}{2} \\
+    & +\frac{1}{2} g^2\langle\alpha| \boldsymbol{X}_3^{i^2}|\alpha\rangle \boldsymbol{X}_A^{j^2}-\frac{1}{2} g^2\langle\alpha| \boldsymbol{X}_3^i \boldsymbol{X}_3^j|\alpha\rangle \boldsymbol{X}_A^i \boldsymbol{X}_A^j \\
+    & +\frac{1}{4} g^2 \boldsymbol{X}_A^{i^2} \boldsymbol{X}_B^{j^2}-\frac{1}{4} g^2 \boldsymbol{X}_A^i \boldsymbol{X}_A^j \boldsymbol{X}_B^i \boldsymbol{X}_B^j
+    \end{aligned}
+\end{equation}
+
+In order to prepare the Hamiltonian for diagonalization on a computer, we must make a few approximations. The expectation values taken in coherent state basis already simplify the process a bit by reducing these matrices to constants of rank zero. Furthermore, the coherent state expectation value is taken in the third color dimension, meaning we only have to deal with two colors. That is, $A,B=1,2$. On top of this, we will only need 3 spatial dimensions as this is enough for the graviton's two degrees of freedom to exhibit propagation. Any more spatial dimensions just changes the scaling law for Newtonian gravity. Finally, in the next section we decide on a cutoff level for the Cut Fock Space method because these matrices have infinite dimension. 
+
+At this point, the Hamiltonian matrix is large. It has 2 colors and we use 3
+spatial dimensions with a bosonic cutoff of 10. The size of the matrix is then
+$10^{2 \times 3}$. To decompose this matrix
+poses computational memory and time issues. As seen in \ref{fig:computation_time_g1.0_deltaX0.1.png}, past a cutoff of 10 is a dramatic increase due to the apparent power relationship between computation time and cutoff. To circumvent this, we only solve
+for the 10 lowest energy levels and eigenvectors for each parameter combination
+$G=gX^3$. Memory issues are solved by using a sparse matrix representation of
+the Hamiltonian alongside lazy evaluation of matrix elements using a Julia
+LinearMap object. As a result of the LinearMap structure, we must use an
+iterative method to solve for eigendata. KrylovKit is used to solve for the
+lowest 10 energy levels and eigenvectors for each parameter combination
+$G=gX^3$. 
+%%TODO The eigendata is obtained using the Lanczos algorithm. Using this
+%approach, we can reach a cutoff maximum of 12 with 10\% convergence compared to
+%the initial error around cutoff 10. In figure \ref{}, we see a slope change,
+%indicative of a possible gravitational phase transition ?????why which we will
+%explore in later sections in detail.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{computation_time_g1.0_deltaX0.1.png}
+    \caption{Computation time follows a power law as matrix cutoff is increased.}
+    \label{fig:computation_time_g1.0_deltaX0.1.png}
+\end{figure}
+
+\subsection{Error on Cut Fock Space Method}
+
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Convergence}
+    \caption{}
+    \label{fig:Convergence}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{scanofD}
+    \caption{}
+    \label{fig:scanofD}
+\end{figure}
+
+Figure \ref{fig:Convergence} demonstrates how the ratio between the eigenvalues of the level of analysis $L$ and the previous level $L-1$ is mostly under control for the couplings $g_X$ that we scanned. We call this ratio the fractional error. Interestingly, there is a spike at around the location of the horizon where the fractional error climbs to around 30\%. %TODO what  exact cutoff?
+
+In Figure \ref{fig:scanofD} we increase the cutoff level of the matrices and observe that the energy eigenvalues converge. The convergence is approximately within 10\% of the previous value. As a result, we determined that the numerics for Hamiltonian diagonalization are set up correctly. Ideally, we would want to increase the number of eigenvalues accurately up to the point at which the high energies outweigh high temperature in the partition function $e^{-E/t}$. More discussion on this topic and more limitations are contained in section \ref{sbs:limitations}. 
+
+
+
+
+Using the Cut Fock Space method with lazy-loading and parallelization optimizations, we were able to reach a matrix cutoff of 12. It was decided that a cutoff level which provides less than 10 percent error compared to the previous cutoff level would suffice for our eigendata simulations. We also inspected the cutoff progression for a pattern of general convergence. It turns out that a cutoff of 10 is a reasonable place to stop. As we can see in figure \ref{fig:EvsG_error.png}, for low values of $G$, we have a desirable amount of error (less than 10 percent). Since we only care about low G values to inspect the emergence of gravity, the large errors for large $G$ can be ignored.  
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{EvsG_error.png}
+    \caption{E vs G with Error bars representing difference between level 10 and level 9 cutoff.}
+    \label{fig:EvsG_error.png}
+\end{figure}
+
+\subsection{Filtering Eigendata}
+\begin{figure}[hbt]
+  \centering
+  \includegraphics[width=1\linewidth]{Gauss-log.pdf}
+  \caption{}
+  \label{fig:Gauss-log}
+\end{figure}
+
+
+Following the standard practice with matrix cutoff and variational methods in BFSS matrix theory diagonalization methods, we will filter our eigendata for unphysical states.
+
+There are two possible methods to filter out unphysical states. Both methods use
+a Gauss constraint $G$ operator rotation in color space to filter out unphysical
+states. The first method is suggested by \cite{?} and incorporates $G$ as $H' =
+H+kG^2$ such that a diagonalization of $H'$ filters out unphysical states. The
+second method is suggested by \cite{?} and incorporates $G$ as $H' = H+kG^2$
+such that a diagonalization of $H'$ will only yield physical eigenvalues of $H$
+for large constant $k$. However, this requires fiddling with the $k$ parameter
+and is not as certain as acting the rotation operator $G$ directly on the
+eigenvectors obtained. This would be the second method and it is more robust. 
+\subsubsection{Forming the $G$ operator}
+\begin{equation}
+    G = A_2^\dagger \cdot A_1 - A_1^\dagger \cdot A_2
+\end{equation}
+where $A_1$ and $A_2$ are the creation and annihilation operators in color
+space, indices 1 and 2 indicating spatial dimension 1 and 2. The $G$ operator is
+then used to rotate the eigenvectors obtained. If we plot this rotation operator applied to our eigenvectors as in \ref{fig:G_eigenvector_scatter_plot.png}, we see visually how the filtered eigenvalues are distributed. They mostly populate lower energies while higher energies don't need filtering. 
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{G_eigenvector_scatter_plot.png}
+    \caption{Eigenvalue filtering. Values which are not zero are discarded.}
+    \label{fig:G_eigenvector_scatter_plot.png}
+\end{figure}
+
+\subsection{Eigendata: Onset of Chaos}
+
+\begin{figure}[hbt]
+  \centering
+  \includegraphics[width=1\linewidth]{d=2-eigenvalues.pdf}
+  \caption{}
+  \label{fig:d=2-eigenvalues}
+\end{figure}
+
+\begin{figure}[hbt]
+  \centering
+  \includegraphics[width=1\linewidth]{Eigenvalues-log.pdf}
+  \caption{}
+  \label{fig:Eigenvalues-log}
+\end{figure}
+
+\begin{figure}[hbt]
+  \centering
+  \includegraphics[width=1\linewidth]{lnst.pdf}
+  \caption{}
+  \label{fig:lnst}
+\end{figure}
+
+
+In Random matrix theory the probability of overlapping eigenvalues in a correlated system reduces to zero because of Wigner-Dyson random matrix statistics. In plotting the eigenvalues of our Hamiltonian, we can see this effect as coupling increases. In \ref{fig:Onset_chaos_EvsG.png}, we plot up to $G=100$ and observe that the eigenvalue spacing is qualitatively becoming more separated. The even spacing looks like that of a harmonic oscillator. For even higher coupling, we may expect that the eigenvalues will begin crossing again. 
+
+In \ref{fig:Onset_chaos_EvsG_2.png} I plotted 20 eigenvalues and lowered the cutoff to 8 to reduce the instability. It appears the eigenvalues cross over closer to $G = 2$ and 4.5 rather than the expected $G=1$ but it might be shifted because of cutoff reduction. These are likely good values of $G$ to look at to find some indicators of onset of gravity.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Onset_chaos_EvsG.png}
+    \caption{Largescale onset of chaos shows eigenvalue repulsion.}
+    \label{fig:Onset_chaos_EvsG.png}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Onset_chaos_EvsG 2.png}
+    \caption{Zooming in on the onset of chaos around $G=1$.}
+    \label{fig:Onset_chaos_EvsG_2.png}
+\end{figure}
+\subsection{Determining Thermodynamic Quantities} 
+The partition function for the BFSS matrix model is given by
+\begin{equation}
+    Z = \sum_{n} e^{-\beta E_n},
+\end{equation}
+where $E_n$ are the energy eigenvalues and $\beta = 1/T$ is the inverse
+temperature (setting $k_B = 1$).
+
+The energy levels $E_n$ are obtained numerically by diagonalizing the
+Hamiltonian for various values of the coupling $g$ and the parameter $\Delta X$
+that controls the width of the coherent states. For each parameter set, we use the lowest 10 energy
+levels to ensure convergence of the thermodynamic quantities at low
+temperatures.
+
+We compute the partition function for a range of temperatures $T$ by summing
+over the numerically obtained energy levels. From $Z(\beta)$, we extract the
+free energy $F$, internal energy $U$, entropy $S$, and specific heat $C$ using
+standard thermodynamic relations:
+\begin{align}
+    F(T) &= -T \log Z(\beta), \\
+    U(T) &= -\frac{\partial}{\partial \beta} \log Z(\beta), \\
+    S(T) &= -\left(\frac{\partial F}{\partial T}\right), \\
+    C(T) &= \frac{\partial U}{\partial T}.
+\end{align}
+
+Figure \ref{} shows the temperature dependence of these quantities for
+representative values of $g$ and $\Delta X$. The results demonstrate the
+emergence of distinct thermodynamic phases as a function of the coupling
+parameter $G = gX^3$.
+
+\subsection{Entropic Force Results}
+%TODO label figure
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Emergence-Eigenvalues}
+    \caption{}
+    \label{fig:Emergence-Eigenvalues}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{f_vs_gX_multit2}
+    \caption{}
+    \label{fig:f_vs_gX_multit2}
+\end{figure}
+
+\begin{equation}
+f_{\mathrm{ent}}=c_0-c_2 \frac{t^2}{g_X^2}+c_3 \frac{t^3}{g_X^3}
+\end{equation}
+
+\begin{equation}
+c_0=+0.178 \pm 0.002 \quad, \quad c_2=+10.56 \pm 0.08 \quad, \quad c_3=+14.2 \pm 0.2
+\end{equation}
+
+\begin{equation}
+\chi_\nu^2=\frac{160.3}{217}=0.739, \quad N=220
+\end{equation}
+
+
+General Relativity:
+%TODO label figure
+
+\begin{figure}[hbt]
+  \centering
+  \includegraphics[width=1\linewidth]{full-fit}
+  \caption{}
+  \label{fig:full-fit}
+\end{figure}
+
+
+\begin{equation}
+\chi_\nu^2=\frac{160.3}{217}=0.739, \quad N=220
+\end{equation}
+
+where
+\begin{equation}
+G_4=G_5 /\left(2 \pi R_{+}\right)=2 \pi \ell_P^3 / R_{+}
+\end{equation}
+
+\begin{equation}
+F_{\text {ent }}=-4 \pi c_2 \frac{\ell_P^3}{R_{+}} \frac{\mu^2 M^2}{r^2}+16 \pi^2 c_3 \frac{\ell_P^6}{R_{+}^2} \frac{\mu^3 M^3}{r^3}+\frac{R_{+}}{4 \pi \ell_P^3} c_0
+\end{equation}
+
+\begin{equation}
+F_{e n t}=\gamma^2 F_{g r a v}=\gamma^2 \frac{d^2 r}{d t^2} \quad, \quad r_{B F S S}=\gamma^2 r
+\end{equation}
+
+The horizon:
+%TODO label fig
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{gxmin_vs_t}
+    \caption{}
+    \label{fig:gxmin_vs_t}
+\end{figure}
+
+\begin{equation}
+g_{X, \min }=a t+b
+\end{equation}
+
+\begin{equation}
+a=1.8 \pm 0.5 \quad, \quad b=-0.2 \pm 2.5
+\end{equation}
+
+\begin{equation}
+\text { ratio }=\frac{r}{2 G_4 M}=\frac{r}{r_0} \rightarrow \frac{c_2 g_X}{c_3 t}
+\end{equation}
+
+The horizon is at $r=r_0=2 G_4 M \text { or } g_X=g_{X, \min }$:
+\begin{equation}
+\text { ratio at } r_0=1=\frac{c_2 a}{c_3}=1.4 \pm 0.4
+\end{equation}
+
+
+
+\section{Units}
+To get meaningful results, we use planck units where gravity-related events will
+occur around $G \sim 1$. These follow from \cite{?} where the entropy relation
+we search for in the simulation data is 
+
+\begin{equation}
+T g^{-2 / 3} \simeq\left(g^{1 / 3} X_0\right) \ln S=G_{e f f}^{1 / 3} \ln S
+\end{equation}
+
+
+\section{Analysis}
+To systematically analyze the thermodynamic behavior across different parameter
+regimes, we require filtered eigenvalues for specific cutoff values and coupling
+strengths. For the free energy analysis (Figure \ref{FvsT}), we need filtered
+eigenvalues at cutoffs 9 and 10 for coupling values $G^2 \in \{0.1, 0.5, 1.0,
+2.0, 10.0\}$ across the temperature range $T g^{-2/3} \in [0.1, 10.0]$. The
+ground state energy analysis (Figure \ref{E0vsG}) requires filtered eigenvalues
+for cutoffs 6 through 10 for the same coupling values, plotted against the
+dimensionless distance parameter $r = G^{1/3}$ spanning $[0.1, 1000.0]$. The
+computational storage requirements for this analysis are substantial, with
+approximately 4.5 GB per cutoff for 10 energy levels including eigenvectors,
+totaling approximately 25 GB for the complete dataset across all five cutoff
+values. However, initial analysis can proceed using only the highest cutoff
+(cutoff 10) data to establish the qualitative behavior of the thermodynamic
+quantities.
+
+\section{Dimensional Reduction of Results $gX^3$}
+The $gX^3$ variance is low so we use $g=1$ for all of our results. This is a
+good approximation since 3 orders of magnitude of g all lie within the error
+range.
+
+\section{Results}
+To gravity or not to gravity, that is the question.
+- SHO graph. 
+- SHO thermodynamics.
+- Chaos becomes SHO. 
+- What does this mean?
+
+\begin{figure}[hbt]
+  \centering
+  \includegraphics[width=1\linewidth]{full-simul-v.pdf}
+  \caption{}
+  \label{fig:full-simul-v}
+\end{figure}
+
+\begin{figure}[hbt]
+  \centering
+  \includegraphics[width=1\linewidth]{force-fit.pdf}
+  \caption{}
+  \label{fig:force-fit}
+\end{figure}
+
+\begin{figure}[hbt]
+  \centering
+  \includegraphics[width=1\linewidth]{smallgXfits.pdf}
+  \caption{}
+  \label{fig:smallgXfits}
+\end{figure}
+
+\begin{figure}[hbt]
+  \centering
+  \includegraphics[width=1\linewidth]{d=2-force.pdf}
+  \caption{}
+  \label{fig:d=2-force}
+\end{figure}
+
+
+
+
+
+\printbibliography
+
+
+\end{document}
+
+
