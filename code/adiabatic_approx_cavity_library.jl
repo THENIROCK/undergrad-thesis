@@ -51,7 +51,8 @@ begin
 	# Expectation value of photon number
 	# n_expect = real(expect(n, ρt))
 	# plot(tout, n_expect, label="⟨n⟩")
-	plot(T, real(expect(n, ρt_master)))
+	plot(T, real(expect(n, ρt_master)), label="Photon Number", xlabel="Time", ylabel="⟨n⟩")
+	savefig("cavity-photon-number.pdf")
 end
 
 # ╔═╡ 8fe074d2-27f0-416a-8d47-2e123221f1b7
@@ -67,7 +68,8 @@ begin
 	# Compute von Neumann entropy S(t) = -Tr[ρ log ρ]
 	S = real([entropy_vn(ρ) for ρ in ρt_master])
 	
-	plot(T, S)
+	plot(T, S, label="Von Neumann Entropy", xlabel="Time", ylabel="S")
+	savefig("cavity-von-neumann.pdf")
 end
 
 # ╔═╡ 00000000-0000-0000-0000-000000000001

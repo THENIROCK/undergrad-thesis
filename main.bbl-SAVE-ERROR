@@ -1,0 +1,211 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nty/global//global/global/global}
+    \entry{Banks:1996vh}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=a9cd1a4e72bcf7dc8c260d355b4f2c78}{%
+           family={Banks},
+           familyi={B\bibinitperiod},
+           given={Tom},
+           giveni={T\bibinitperiod}}}%
+        {{hash=dc1932d176226b37f190b64dfae4f145}{%
+           family={Fischler},
+           familyi={F\bibinitperiod},
+           given={W.},
+           giveni={W\bibinitperiod}}}%
+        {{hash=e38c5ddd110f3e91bd629855eed97fd1}{%
+           family={Shenker},
+           familyi={S\bibinitperiod},
+           given={S.\bibnamedelimi H.},
+           giveni={S\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=57d5460feef651e0511cad25207f396b}{%
+           family={Susskind},
+           familyi={S\bibinitperiod},
+           given={Leonard},
+           giveni={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{ee4e6cab3bf1e47809c3487cb4591b09}
+      \strng{fullhash}{9289eaa49163c71cd4a00487814b7927}
+      \strng{fullhashraw}{9289eaa49163c71cd4a00487814b7927}
+      \strng{bibnamehash}{ee4e6cab3bf1e47809c3487cb4591b09}
+      \strng{authorbibnamehash}{ee4e6cab3bf1e47809c3487cb4591b09}
+      \strng{authornamehash}{ee4e6cab3bf1e47809c3487cb4591b09}
+      \strng{authorfullhash}{9289eaa49163c71cd4a00487814b7927}
+      \strng{authorfullhashraw}{9289eaa49163c71cd4a00487814b7927}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Phys. Rev.}
+      \field{title}{M theory as a matrix model: A conjecture}
+      \field{volume}{D55}
+      \field{year}{1997}
+      \field{pages}{5112\bibrangedash 5128}
+      \range{pages}{17}
+      \verb{eprint}
+      \verb hep-th/9610043
+      \endverb
+      \keyw{matrix model}
+    \endentry
+    \entry{carmichael1993}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=e145b5434c8983471e1083d52db231d5}{%
+           family={Carmichael},
+           familyi={C\bibinitperiod},
+           given={Howard},
+           giveni={H\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Berlin Heidelberg New York}%
+      }
+      \list{publisher}{1}{%
+        {Springer-Verlag}%
+      }
+      \strng{namehash}{e145b5434c8983471e1083d52db231d5}
+      \strng{fullhash}{e145b5434c8983471e1083d52db231d5}
+      \strng{fullhashraw}{e145b5434c8983471e1083d52db231d5}
+      \strng{bibnamehash}{e145b5434c8983471e1083d52db231d5}
+      \strng{authorbibnamehash}{e145b5434c8983471e1083d52db231d5}
+      \strng{authornamehash}{e145b5434c8983471e1083d52db231d5}
+      \strng{authorfullhash}{e145b5434c8983471e1083d52db231d5}
+      \strng{authorfullhashraw}{e145b5434c8983471e1083d52db231d5}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{3-540-56634-1}
+      \field{note}{Lectures presented at the Université Libre de Bruxelles, October 28--November 4, 1991}
+      \field{title}{An Open Systems Approach to Quantum Optics}
+      \field{year}{1993}
+    \endentry
+    \entry{sahakian2025emergencegravitymatrixtheories}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=992047298fa7d81c71c478d5be0e597f}{%
+           family={Sahakian},
+           familyi={S\bibinitperiod},
+           given={Vatche},
+           giveni={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{992047298fa7d81c71c478d5be0e597f}
+      \strng{fullhash}{992047298fa7d81c71c478d5be0e597f}
+      \strng{fullhashraw}{992047298fa7d81c71c478d5be0e597f}
+      \strng{bibnamehash}{992047298fa7d81c71c478d5be0e597f}
+      \strng{authorbibnamehash}{992047298fa7d81c71c478d5be0e597f}
+      \strng{authornamehash}{992047298fa7d81c71c478d5be0e597f}
+      \strng{authorfullhash}{992047298fa7d81c71c478d5be0e597f}
+      \strng{authorfullhashraw}{992047298fa7d81c71c478d5be0e597f}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{hep-th}
+      \field{eprinttype}{arXiv}
+      \field{title}{Why Emergence of Gravity in Matrix Theories is Entropic}
+      \field{year}{2025}
+      \verb{eprint}
+      \verb 2507.21996
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2507.21996
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2507.21996
+      \endverb
+    \endentry
+    \entry{trzetrzelewski2003quantumsystemscutfock}{misc}{}{}
+      \name{author}{2}{}{%
+        {{hash=83f6360a93f59bec69530dfc91c56775}{%
+           family={Trzetrzelewski},
+           familyi={T\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=dab8308e0e93d8bbfccfafc71dfbd83d}{%
+           family={Wosiek},
+           familyi={W\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{aa43baf8565da9fa20461ca295eaca82}
+      \strng{fullhash}{aa43baf8565da9fa20461ca295eaca82}
+      \strng{fullhashraw}{aa43baf8565da9fa20461ca295eaca82}
+      \strng{bibnamehash}{aa43baf8565da9fa20461ca295eaca82}
+      \strng{authorbibnamehash}{aa43baf8565da9fa20461ca295eaca82}
+      \strng{authornamehash}{aa43baf8565da9fa20461ca295eaca82}
+      \strng{authorfullhash}{aa43baf8565da9fa20461ca295eaca82}
+      \strng{authorfullhashraw}{aa43baf8565da9fa20461ca295eaca82}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{hep-th}
+      \field{eprinttype}{arXiv}
+      \field{title}{Quantum systems in a cut Fock space}
+      \field{year}{2003}
+      \verb{eprint}
+      \verb hep-th/0308007
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/hep-th/0308007
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/hep-th/0308007
+      \endverb
+    \endentry
+    \entry{Verlinde:2010hp}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=8e0b5283226e4f0d74868e47d6ecfd4c}{%
+           family={Verlinde},
+           familyi={V\bibinitperiod},
+           given={Erik\bibnamedelima P.},
+           giveni={E\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+      }
+      \strng{namehash}{8e0b5283226e4f0d74868e47d6ecfd4c}
+      \strng{fullhash}{8e0b5283226e4f0d74868e47d6ecfd4c}
+      \strng{fullhashraw}{8e0b5283226e4f0d74868e47d6ecfd4c}
+      \strng{bibnamehash}{8e0b5283226e4f0d74868e47d6ecfd4c}
+      \strng{authorbibnamehash}{8e0b5283226e4f0d74868e47d6ecfd4c}
+      \strng{authornamehash}{8e0b5283226e4f0d74868e47d6ecfd4c}
+      \strng{authorfullhash}{8e0b5283226e4f0d74868e47d6ecfd4c}
+      \strng{authorfullhashraw}{8e0b5283226e4f0d74868e47d6ecfd4c}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{hep-th}
+      \field{eprinttype}{arXiv}
+      \field{journaltitle}{JHEP}
+      \field{title}{{On the Origin of Gravity and the Laws of Newton}}
+      \field{volume}{04}
+      \field{year}{2011}
+      \field{pages}{029}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1007/JHEP04(2011)029
+      \endverb
+      \verb{eprint}
+      \verb 1001.0785
+      \endverb
+    \endentry
+  \enddatalist
+  \missing{?}
+\endrefsection
+\endinput
+

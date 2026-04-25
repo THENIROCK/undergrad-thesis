@@ -2372,12 +2372,18 @@
     <bcf:datasource type="file" datatype="bibtex" glob="false">bibliography.bib</bcf:datasource>
   </bcf:bibdata>
   <bcf:section number="0">
-    <bcf:citekey order="1" intorder="1">sahakian2025emergencegravitymatrixtheories</bcf:citekey>
-    <bcf:citekey order="2" intorder="1">trzetrzelewski2003quantumsystemscutfock</bcf:citekey>
+    <bcf:citekey order="1" intorder="1">Verlinde:2010hp</bcf:citekey>
+    <bcf:citekey order="2" intorder="1">Banks:1996vh</bcf:citekey>
     <bcf:citekey order="3" intorder="1">sahakian2025emergencegravitymatrixtheories</bcf:citekey>
-    <bcf:citekey order="4" intorder="1">?</bcf:citekey>
-    <bcf:citekey order="5" intorder="1">?</bcf:citekey>
-    <bcf:citekey order="6" intorder="1">?</bcf:citekey>
+    <bcf:citekey order="4" intorder="1">Sekino:2008he</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">Gharibyan:2018jrp</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">carmichael1993</bcf:citekey>
+    <bcf:citekey order="7" intorder="1">carmichael1993</bcf:citekey>
+    <bcf:citekey order="8" intorder="1">trzetrzelewski2003quantumsystemscutfock</bcf:citekey>
+    <bcf:citekey order="9" intorder="1">sahakian2025emergencegravitymatrixtheories</bcf:citekey>
+    <bcf:citekey order="10" intorder="1">?</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">?</bcf:citekey>
+    <bcf:citekey order="12" intorder="1">?</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nty">

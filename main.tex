@@ -4,6 +4,7 @@
 \usepackage{amsmath}\usepackage{biblatex}
 \usepackage{amssymb}
 \usepackage{listings}
+\usepackage{subcaption}
 \usepackage{tcolorbox}
 \tcbuselibrary{breakable, skins}
 \addbibresource{bibliography.bib}
@@ -36,13 +37,12 @@
 
 \section{Introduction}
 %A lot of my research process has been involved in trying to grasp the concepts involved in it. Because of this, I will spend possibly a lot of time on the background theory and use this thesis as an opportunity to understand it better and consolidate my understanding of what my research experience has consisted of over the past year. 
+Emergent gravity was proposed by Erik Verlinde in 2011 \cite{Verlinde:2010hp}. It is an attractive resolution to the quantum gravity problem because it decouples the macroscopic observable, gravity, from the small details of quantum physics. Instead of approaches which try to embed gravity within a quantum framework, such as loop quantum gravity, emergence proposes that gravity doesn't exist on a quantum scale. That is, there is no gravitational exchange particle or something, and existing quantum descriptions are sufficient to produce gravity on a macroscopic scale as a result of internal collective quantum dynamics.
 
-In this thesis, I wish to numerically compute the entropy of the BFSS matrix model proposed by Sahakian's 2025 paper. From this, we can determine the gravitational coupling constant and verify whether the paper's prediction of an exponential S(T) curve is correct for the emergence of gravity. 
-%TODO More accessible intro
+In this thesis, I wish to numerically compute the entropy of the BFSS matrix model proposed by Sahakian's 2025 paper. BFSS does not presuppose classical gravity. We with to determine whether classical gravity will emerge from the BFSS model. From the BFSS model, we can determine the gravitational coupling constant and verify whether the paper's prediction of an exponential S(T) curve is correct for the emergence of gravity. 
 
-The matrix theory regime we will be using originates from the work done to show
-    emergence of entropic gravity preceding this one \cite{sahakian2025emergencegravitymatrixtheories}. In order to argue for an
-    entropic interpretation of emergent gravity in Matrix Theories, the BFSS bosonic toy model, 
+In order to argue for an
+    entropic interpretation of emergent gravity in Matrix Theories, the BFSS bosonic toy model \cite{Banks:1996vh}, 
 \begin{equation} L=\frac{1}{2}
     \dot{\boldsymbol{X}}_a^{i^2}+\frac{g^2}{4} \boldsymbol{X}_a^i
     \boldsymbol{X}_b^j \boldsymbol{X}_a^i \boldsymbol{X}_b^j-\frac{g^2}{4}
@@ -50,12 +50,24 @@ The matrix theory regime we will be using originates from the work done to show
     \boldsymbol{X}_a^j+i \boldsymbol{b}_a \dot{\boldsymbol{c}}_a .
     \label{eq:Lagrangian}
 \end{equation}, 
-    was considered. 
+    was considered. The corresponding Hamiltonian for this system becomes
+\begin{equation}
+	\boldsymbol{H}=\frac{1}{2} \dot{\boldsymbol{X}}_a^{i^2}+\frac{g^2}{4} \boldsymbol{X}_a^i \boldsymbol{X}_b^j \boldsymbol{X}_a^i \boldsymbol{X}_b^j-\frac{g^2}{4} \boldsymbol{X}_a^i \boldsymbol{X}_b^j \boldsymbol{X}_b^i \boldsymbol{X}_a^j.
+\end{equation}
     
     %TODO describe the matrix X
     
     
-    The matrix $\boldsymbol{X}$ was decomposed
+    In these initial stages, think of the matrix $\boldsymbol{X}$ as position. The difference is that it is a matrix whose elements encode the positions of two particles with cross terms expressing the string amplitudes connecting them: 
+\begin{equation}
+\boldsymbol{X} =
+\begin{pmatrix}
+  \underbrace{x_1}_{\text{brane 1 pos.}} & \underbrace{x_{12}}_{\text{string } 1\to 2} \\[1.2em]
+  \underbrace{x_{12}^*}_{\text{string } 2\to 1} & \underbrace{x_2}_{\text{brane 2 pos.}}
+\end{pmatrix}.
+\end{equation}
+Here, the string theory branes are zero-dimensional so can be thought of as particles.
+Each $\boldsymbol{X}$ was decomposed
     into block-diagonal slow modes and off-diagonal fast modes, as follows:
 \begin{equation}
 	\boldsymbol{X} \sim\left(\begin{array}{cc}
@@ -63,44 +75,90 @@ The matrix theory regime we will be using originates from the work done to show
 	\boldsymbol{R}^{\dagger} & \boxed{\boldsymbol{D}_2} \\
 	\end{array}\right) .
 \end{equation}
-
 Such a decomposition was done in order to analyze the adiabatic approximation regime. The adiabatic approximation is one in which the diagonal modes' timescale $\tau_D$ is much greater than that of the off-diagonal modes of the reservoir $\tau_R$. That is,
-
 \begin{equation}
 \tau_D \gg \tau_R .
 \end{equation}
-
-The adiabatic approximation is motivated by the idea that the reservoir degrees of freedom are extremely chaotic, causing an entropic "on-average" effect along the diagonal \cite{}. It may be helpful to our intuition to understand that the diagonal degrees of freedom describe the true, identified particle positions. Additionally, the off-diagonal reservoir contains the many cross-particle string couplings. We propose that an emergent effect of this construction is gravity along the diagonal modes of $\boldsymbol{X}$. 
+The adiabatic approximation is motivated by the idea that the reservoir degrees of freedom are extremely chaotic, causing an entropic "on-average" effect along the diagonal. It may be helpful to our intuition to understand that the diagonal degrees of freedom describe the true, identified particle positions. Additionally, the off-diagonal reservoir contains the many cross-particle string couplings. We propose that gravity emerges out of this construction along the diagonal modes of $\boldsymbol{X}$, in the positions of the two particles. This BFSS matrix theory regime I used originates from Vatche Sahakian's 2025 work showing that the cause of emergence of gravity is due to the chaotic dynamics of the hidden string dynamics  \cite{sahakian2025emergencegravitymatrixtheories}. There has been previous work around chaotic random matrices in fast scrambling black holes which makes the adiabatic approximation used attractive \cite{Sekino:2008he} \cite{Gharibyan:2018jrp}. 
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Background}
 \subsection{Adiabatic Approximation}
-Let us take a step back from the world of matrix theory and take a look at the adiabatic approximation in the context of familiar quantum mechanics. I will the theory behind the adiabatic approximation \cite{} then cover a simple and common quantum optics example of a laser stabilising in a bath of ambient light. 
+Let us take a step back from the world of matrix theory and take a look at the adiabatic approximation in the context of familiar quantum mechanics. I will start this section with the theory behind the adiabatic approximation then cover a simple quantum optics example of a laser stabilising in a bath of ambient light \cite{carmichael1993} . 
 
 We split the total Hamiltonian $H$ into a system part $H_S$, a reservoir part $H_R$, and a system-reservoir interaction part $H_{SR}$:
-$$H = H_S + H_R + H_{SR}.$$
+\begin{equation}
+    H = H_S + H_R + H_{SR}.
+\end{equation}
 Let $\chi(t)$ be the density operator of the full system-plus-reservoir state at time $t$. The reduced system density operator is $\rho(t)$, defined by tracing out the reservoir degrees of freedom:
-$$\rho(t) = \mathrm{tr}_R[\chi(t)],$$
+\begin{equation}
+    \rho(t) = \mathrm{tr}_R[\chi(t)],
+\end{equation}
 where $\mathrm{tr}_R$ denotes the partial trace over the reservoir Hilbert space. Expectation values of system operators can then be computed using $\rho(t)$ alone.
 
 The Schr\"odinger equation governing the full evolution is
-$$\dot{\chi} = \frac{1}{i\hbar}[H,\chi],$$
+\begin{equation}
+    \dot{\chi} = \frac{1}{i\hbar}[H,\chi],
+\end{equation}
 where $\dot{\chi}\equiv d\chi/dt$, $\hbar$ is the reduced Planck constant, and $[H,\chi]\equiv H\chi-\chi H$ is the commutator.
 
 The uncoupled $S+R$ dynamics (generated by $H_S+H_R$) are rapid, while the coupling $H_{SR}$ evolves more slowly, so we separate these timescales in the interaction picture. Denoting interaction-picture quantities with a tilde, the exact interaction-picture evolution is
-$$\dot{\tilde{\chi}} = \frac{1}{i\hbar}\left[\tilde{H}_{SR}(t),\tilde{\chi}\right],$$
+\begin{equation}
+    \dot{\tilde{\chi}} = \frac{1}{i\hbar}\left[\tilde{H}_{SR}(t),\tilde{\chi}\right],
+\end{equation}
 where $\tilde{\chi}$ is the full density operator in the interaction picture and $\tilde{H}_{SR}(t)$ is the interaction-picture coupling Hamiltonian.
 
-At this stage we can identify the approximations used in the adiabatic/open-system treatment, with $H_{SR}$ carrying explicit time dependence. Tracing over the reservoir,
-$$\dot{\tilde{\chi}}=\frac{1}{i \hbar}\left[\tilde{H}_{S R}(t), \chi(0)\right]-\frac{1}{\hbar^2} \int_0^t d t^{\prime}\left[\tilde{H}_{S R}(t),\left[\tilde{H}_{S R}\left(t^{\prime}\right), \tilde{\chi}\left(t^{\prime}\right)\right]\right]$$
-, gives $\dot{\tilde{\chi}} \to \dot{\tilde{\rho}}$, which is the form used in our BFSS matrix-theory analysis.
+At this stage we obtain a form where we can identify the approximations to be used in the adiabatic/open-system treatment, with $H_{SR}$ carrying explicit time dependence. Tracing over the reservoir,
+\begin{equation}
+    \dot{\tilde{\chi}}=\frac{1}{i \hbar}\left[\tilde{H}_{S R}(t), \chi(0)\right]
+	-\frac{1}{\hbar^2} \int_0^t d t^{\prime}
+	\left[\tilde{H}_{S R}(t),
+		\left[\tilde{H}_{S R}\left(t^{\prime}\right), \tilde{\chi}\left(t^{\prime}\right)\right]\right]
+\end{equation}
+gives a form which we could use the Born-Markov approximation on, for example, to get to $\dot{\tilde{\rho}}$ which we call the master equation. Thus, at this stage, it is up to the task at hand to decide how to go from $\dot{\tilde{\chi}} \to \dot{\tilde{\rho}}$. Later, we will use a somewhat different approach using coherent states to determine the usable adiabatic approximation form of our BFSS matrix-theory hamiltonian.
+
+\begin{figure}[htbp]
+    \centering
+	    \caption{Photon number evolution $\langle n \rangle$ versus time for a cavity mode in thermal light.}
+    \label{fig:cavity-photon-number}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{cavity-von-neumann.pdf}
+    \caption{Von Neumann entropy $S(t)$ of the cavity state as it thermalizes.}
+    \label{fig:cavity-von-neumann}
+\end{figure}
 
 \begin{examplebox}{Julia Example: Cavity Mode Driven by Thermal Light}
-	%TODO cavity mode example
+	
+	In this example, we will numerically analyze an optical cavity whose system, reservoir, and interaction terms of the hamiltonian are 
+\begin{equation}
+\begin{aligned}
+H_S & =\hbar \omega_C a^{\dagger} a, \\
+H_R & =\sum_j \hbar \omega_j r_j^{\dagger} r_j, \\
+H_{S R} & =\sum_j \hbar\left(\kappa_j^* a r_j^{\dagger}+\kappa_j a^{\dagger} r_j\right)=\hbar\left(a \Gamma^{\dagger}+a^{\dagger} \Gamma\right) .
+\end{aligned}
+\end{equation}
+where $a^{\dagger}$ and $a$ are the cavity-mode creation and annihilation operators, $\omega_C$ is the cavity frequency, and $r_j^{\dagger},r_j$ are the creation and annihilation operators for the $j$th reservoir mode only. The reservoir mode frequencies are $\omega_j$. We write the interaction couplings as $\gamma_j$ (equivalently $\kappa_j$ in this notation), and define the collective reservoir interaction operators as $\Gamma=\sum_j \gamma_j r_j$ and $\Gamma^\dagger=\sum_j \gamma_j^* r_j^\dagger$, so that $H_{SR}=\hbar(a\Gamma^\dagger+a^\dagger\Gamma)$. The master equation for this system is \cite{carmichael1993} 
+
+\begin{equation}
+\begin{aligned}
+&\begin{aligned}
+\dot{\rho}= & -i \omega_C^{\prime}\left[a^{\dagger} a, \rho\right]+\kappa\left(2 a \rho a^{\dagger}-a^{\dagger} a \rho-\rho a^{\dagger} a\right) \\
+& +2 \kappa \bar{n}\left(a \rho a^{\dagger}+a^{\dagger} \rho a-a^{\dagger} a \rho-\rho a a^{\dagger}\right),
+\end{aligned}\\
+\end{aligned}
+\end{equation}
+where $\rho$ is the reduced cavity density operator, $\omega_C^\prime$ is the cavity frequency including the reservoir-induced shift, $\kappa$ is the cavity damping rate, and $\bar{n}$ is the mean thermal photon occupation number of the reservoir. Below we use this master equation to simulate in Julia code the number of photons hitting a detector per unit of time:
+	
+	
   \begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible]
-  # Cavity mode in a thermal bath - Adiabatic Approximation Demo
-  using QuantumOptics
+  	
+    # Cavity mode in a thermal bath - Adiabatic Approximation Demo
+  	
+    using QuantumOptics
     
     # Parameters
     omega_c = 1.0   # Cavity frequency
@@ -137,8 +195,10 @@ $$\dot{\tilde{\chi}}=\frac{1}{i \hbar}\left[\tilde{H}_{S R}(t), \chi(0)\right]-\
     tout2, rho_t_master2 = timeevolution.master(T, rho_t_master[end], H2, J)
   \end{lstlisting}
 	
-  
+	The result of running this code in Figure \ref{fig:cavity-photon-number} shows the photon number at a hypothetical detector coverging, indicating stability of the laser. Further, in Figure \ref{fig:cavity-von-neumann}, we see that the Von Neumann entropy is proportional to the photon number stabilising. Without delving into a rigorous explanation, this result might make intuitive sense as the entropy maximises as the laser stabilises. Below is the code written to simulate the cavity stabilising while in a bath of ambient light.
 \end{examplebox}
+
+
 
 \begin{equation}
 \mathcal{A}=\left\langle\langle\mid X\rangle_D\left\langle X^{\prime} \mid \otimes \mathbf{1}_R\right\rangle\right\rangle

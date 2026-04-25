@@ -19,6 +19,37 @@
 
 \refsection{0}
   \datalist[entry]{nty/global//global/global/global}
+    \entry{carmichael1993}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=e145b5434c8983471e1083d52db231d5}{%
+           family={Carmichael},
+           familyi={C\bibinitperiod},
+           given={Howard},
+           giveni={H\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Berlin Heidelberg New York}%
+      }
+      \list{publisher}{1}{%
+        {Springer-Verlag}%
+      }
+      \strng{namehash}{e145b5434c8983471e1083d52db231d5}
+      \strng{fullhash}{e145b5434c8983471e1083d52db231d5}
+      \strng{fullhashraw}{e145b5434c8983471e1083d52db231d5}
+      \strng{bibnamehash}{e145b5434c8983471e1083d52db231d5}
+      \strng{authorbibnamehash}{e145b5434c8983471e1083d52db231d5}
+      \strng{authornamehash}{e145b5434c8983471e1083d52db231d5}
+      \strng{authorfullhash}{e145b5434c8983471e1083d52db231d5}
+      \strng{authorfullhashraw}{e145b5434c8983471e1083d52db231d5}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{3-540-56634-1}
+      \field{note}{Lectures presented at the Université Libre de Bruxelles, October 28--November 4, 1991}
+      \field{title}{An Open Systems Approach to Quantum Optics}
+      \field{year}{1993}
+    \endentry
     \entry{sahakian2025emergencegravitymatrixtheories}{misc}{}{}
       \name{author}{1}{}{%
         {{hash=992047298fa7d81c71c478d5be0e597f}{%
@@ -90,6 +121,41 @@
       \endverb
       \verb{url}
       \verb https://arxiv.org/abs/hep-th/0308007
+      \endverb
+    \endentry
+    \entry{Verlinde:2010hp}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=8e0b5283226e4f0d74868e47d6ecfd4c}{%
+           family={Verlinde},
+           familyi={V\bibinitperiod},
+           given={Erik\bibnamedelima P.},
+           giveni={E\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+      }
+      \strng{namehash}{8e0b5283226e4f0d74868e47d6ecfd4c}
+      \strng{fullhash}{8e0b5283226e4f0d74868e47d6ecfd4c}
+      \strng{fullhashraw}{8e0b5283226e4f0d74868e47d6ecfd4c}
+      \strng{bibnamehash}{8e0b5283226e4f0d74868e47d6ecfd4c}
+      \strng{authorbibnamehash}{8e0b5283226e4f0d74868e47d6ecfd4c}
+      \strng{authornamehash}{8e0b5283226e4f0d74868e47d6ecfd4c}
+      \strng{authorfullhash}{8e0b5283226e4f0d74868e47d6ecfd4c}
+      \strng{authorfullhashraw}{8e0b5283226e4f0d74868e47d6ecfd4c}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{hep-th}
+      \field{eprinttype}{arXiv}
+      \field{journaltitle}{JHEP}
+      \field{title}{{On the Origin of Gravity and the Laws of Newton}}
+      \field{volume}{04}
+      \field{year}{2011}
+      \field{pages}{029}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1007/JHEP04(2011)029
+      \endverb
+      \verb{eprint}
+      \verb 1001.0785
       \endverb
     \endentry
   \enddatalist
